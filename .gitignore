@@ -1,0 +1,16 @@
+build/
+.pixi/
+*.so
+*.o
+__pycache__/
+.mypy_cache/
+.DS_Store
+
+# Test corpora — kept locally only, never committed (size + ToS).
+# corpora/rules/* — committing the curated v0.1-compatible subset
+corpora/samples/*
+!corpora/samples/.gitkeep
+!corpora/samples/fixtures/
+
+# Demo synthetic decoys — regenerable from demo/build_demo_corpus.sh
+demo/files/

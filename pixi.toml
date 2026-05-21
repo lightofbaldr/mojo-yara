@@ -1,0 +1,25 @@
+[workspace]
+authors = ["Adam Kruger <adam@revelry-inc.com>", "Light of Baldr LLC"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "mojo-yara"
+description = "Pure-Mojo YARA-compatible scanner. SIMD multi-pattern matching, GPU-ready."
+platforms = ["linux-aarch64", "linux-64"]
+version = "0.1.0"
+license = "Apache-2.0"
+
+[tasks]
+# `-I src` adds the src/ tree as a package root so tests can `from parser.tokens import ...`.
+test-tokens = "mojo run -I src tests/parser/test_tokens.mojo"
+test-parser = "mojo run -I src tests/parser/test_parser.mojo"
+test-aho = "mojo run -I src tests/matcher/test_aho_corasick.mojo"
+test-hex = "mojo run -I src tests/matcher/test_hex.mojo"
+test-condition = "mojo run -I src tests/matcher/test_condition.mojo"
+test = { depends-on = ["test-tokens", "test-parser", "test-aho", "test-hex", "test-condition"] }
+build = "mojo build src/cli/main.mojo -o build/mojo-yara"
+scan = "mojo run -I src src/cli/main.mojo --"
+
+[dependencies]
+# Mojo 1.0.0b1 was the May 2026 stable beta; we're tested on 1.0.0b2.
+# Same pin floor as mojo-http.
+mojo = ">=1.0.0b1"
+max = ">=26.2"
